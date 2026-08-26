@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Government Day Junior Secondary School Sara</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+
+body{
+    background:#f1f5f9;
+    color:#1e293b
+}
+
+button{cursor:pointer}
+
+.login{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#075e35,#0b8b50);
+    padding:20px
+}
+
+.login-box{
+    width:100%;
+    max-width:420px;
+    background:white;
+    padding:35px;
+    border-radius:16px;
+    box-shadow:0 15px 40px rgba(0,0,0,.25)
+}
+
+.login-box h1{
+    text-align:center;
+    color:#075e35;
+    font-size:21px;
+    margin:15px 0 5px
+}
+
+.login-box p{
+    text-align:center;
+    color:#64748b;
+    margin-bottom:25px
+}
+
+.login-logo{
+    width:80px;
+    height:80px;
+    margin:auto;
+    border-radius:50%;
+    background:#e4b83a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+    font-weight:bold;
+    color:#075e35;
+    overflow:hidden
+}
+
+.login-logo img{
+    width:100%;
+    height:100%;
+    object-fit:contain
+}
+
+.login-box input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #cbd5e1;
+    border-radius:7px
+}
+
+.login-btn{
+    width:100%;
+    padding:13px;
+    border:0;
+    border-radius:7px;
+    background:#075e35;
+    color:white;
+    font-weight:bold
+}
+
+.error{
+    background:#fee2e2;
+    color:#991b1b;
+    padding:10px;
+    border-radius:7px;
+    margin-bottom:15px;
+    display:none
+}
+
+/* APP */
+
+.app{display:none}
+
+.sidebar{
+    position:fixed;
+    width:250px;
+    height:100vh;
+    left:0;
+    top:0;
+    background:linear-gradient(180deg,#075e35,#043d24);
+    color:white;
+    z-index:1000;
+    transition:.3s
+}
+
+.logo{
+    text-align:center;
+    padding:20px 10px;
+    border-bottom:1px solid rgba(255,255,255,.15)
+}
+
+.logo-image{
+    width:65px;
+    height:65px;
+    margin:auto;
+    border-radius:50%;
+    background:#e4b83a;
+    color:#075e35;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    font-weight:bold
+}
+
+.logo-image img{
+    width:100%;
+    height:100%;
+    object-fit:contain
+}
+
+.logo h2{
+    font-size:15px;
+    margin-top:10px
+}
+
+.logo p{
+    font-size:10px;
+    opacity:.8
+}
+
+.nav{
+    padding:15px 10px
+}
+
+.nav button{
+    width:100%;
+    background:transparent;
+    border:0;
+    color:white;
+    text-align:left;
+    padding:14px;
+    border-radius:7px;
+    margin-bottom:4px
+}
+
+.nav button:hover,
+.nav button.active{
+    background:rgba(255,255,255,.18)
+}
+
+.main{
+    margin-left:250px;
+    min-height:100vh
+}
+
+.topbar{
+    height:70px;
+    background:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 25px;
+    box-shadow:0 2px 10px rgba(0,0,0,.08)
+}
+
+.menu{
+    display:none;
+    background:#075e35;
+    color:white;
+    border:0;
+    padding:9px 12px;
+    border-radius:6px
+}
+
+.user{
+    color:#075e35;
+    font-weight:bold
+}
+
+.logout{
+    background:#c62828;
+    border:0;
+    color:white;
+    padding:8px 12px;
+    border-radius:6px;
+    margin-left:10px
+}
+
+.content{
+    padding:25px
+}
+
+.page{display:none}
+
+.page.active{display:block}
+
+.title{
+    margin-bottom:20px
+}
+
+.title h1{
+    color:#075e35
+}
+
+.title p{
+    color:#64748b;
+    margin-top:5px
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px
+}
+
+.card{
+    background:white;
+    padding:23px;
+    border-radius:12px;
+    box-shadow:0 3px 12px rgba(0,0,0,.07);
+    margin-bottom:20px
+}
+
+.stat strong{
+    display:block;
+    font-size:28px;
+    color:#075e35;
+    margin-top:8px
+}
+
+.card-title{
+    color:#075e35;
+    border-bottom:2px solid #e4b83a;
+    padding-bottom:9px;
+    margin-bottom:20px
+}
+
+/* FORMS */
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px
+}
+
+.form-group label{
+    display:block;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:6px
+}
+
+input,select,textarea{
+    width:100%;
+    padding:11px;
+    border:1px solid #cbd5e1;
+    border-radius:7px;
+    background:white
+}
+
+textarea{min-height:90px}
+
+/* TABLE */
+
+.table-wrap{
+    overflow-x:auto
+}
+
+.subject-table{
+    width:100%;
+    border-collapse:collapse
+}
+
+.subject-table th{
+    background:#075e35;
+    color:white;
+    padding:10px
+}
+
+.subject-table td{
+    border:1px solid #ddd;
+    padding:7px
+}
+
+.subject-table input,
+.subject-table select{
+    min-width:90px
+}
+
+.total{
+    font-weight:bold;
+    text-align:center
+}
+
+/* BUTTONS */
+
+.btn{
+    border:0;
+    padding:10px 15px;
+    border-radius:7px;
+    font-weight:bold;
+    margin:3px
+}
+
+.primary{background:#075e35;color:white}
+.success{background:#168a50;color:white}
+.warning{background:#e4b83a;color:#111}
+.info{background:#1976d2;color:white}
+.danger{background:#c62828;color:white}
+.secondary{background:#64748b;color:white}
+
+.actions{
+    text-align:center;
+    margin-top:20px
+}
+
+/* SEARCH */
+
+.search-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr auto;
+    gap:10px
+}
+
+.result{
+    background:white;
+    padding:17px;
+    margin-top:10px;
+    border-left:5px solid #075e35;
+    border-radius:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,.06)
+}
+
+.result h3{
+    color:#075e35;
+    margin-bottom:10px
+}
+
+.result-info{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+    font-size:13px;
+    margin-bottom:10px
+}
+
+/* REPORT */
+
+.report{
+    background:white;
+    max-width:850px;
+    margin:auto;
+    padding:30px;
+    border:1px solid #ccc
+}
+
+.school-header{
+    text-align:center;
+    border-bottom:3px double #075e35;
+    padding-bottom:15px;
+    margin-bottom:18px
+}
+
+.report-logo{
+    width:85px;
+    height:85px;
+    margin:auto auto 8px;
+    display:flex;
+    align-items:center;
+    justify-content:center
+}
+
+.report-logo img{
+    width:100%;
+    height:100%;
+    object-fit:contain
+}
+
+.school-header h1{
+    color:#075e35;
+    font-size:23px
+}
+
+.school-header h3{
+    margin-top:7px
+}
+
+.school-header p{
+    margin-top:5px
+}
+
+.report-info{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px 30px;
+    margin-bottom:20px
+}
+
+.report-info div{
+    padding:7px;
+    border-bottom:1px solid #ddd
+}
+
+.report-table{
+    width:100%;
+    border-collapse:collapse
+}
+
+.report-table th,
+.report-table td{
+    border:1px solid #222;
+    padding:8px;
+    text-align:center;
+    font-size:11px
+}
+
+.report-table th{
+    background:#075e35;
+    color:white
+}
+
+/*
+VERTICAL SUMMARY
+*/
+
+.summary{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:2px
+}
+
+.summary-box{
+    border:1px solid #222;
+    min-height:70px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:5px
+}
+
+.summary-box small{
+    font-size:7px;
+    font-weight:bold;
+    margin-bottom:6px
+}
+
+.summary-box span{
+    font-size:9px;
+    font-weight:bold;
+    word-break:break-word
+}
+
+.footer{
+    text-align:center;
+    font-size:10px;
+    color:#64748b;
+    margin-top:25px
+}
+
+/* SETTINGS */
+
+.logo-setting{
+    display:flex;
+    gap:25px;
+    align-items:center;
+    flex-wrap:wrap
+}
+
+.logo-preview{
+    width:150px;
+    height:150px;
+    border:2px dashed #cbd5e1;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden
+}
+
+.logo-preview img{
+    width:100%;
+    height:100%;
+    object-fit:contain
+}
+
+.message{
+    margin-top:15px;
+    padding:10px;
+    border-radius:7px;
+    display:none
+}
+
+.message.success{
+    display:block;
+    background:#dcfce7;
+    color:#166534
+}
+
+.message.error{
+    display:block;
+    background:#fee2e2;
+    color:#991b1b
+}
+
+/* RANKING */
+
+.ranking-box{
+    background:#f8fafc;
+    padding:15px;
+    border-radius:8px;
+    margin-top:15px
+}
+
+.rank-number{
+    font-weight:bold;
+    color:#075e35
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.sidebar{
+    left:-250px
+}
+
+.sidebar.open{
+    left:0
+}
+
+.main{
+    margin-left:0
+}
+
+.menu{
+    display:block
+}
+
+.user{
+    display:none
+}
+
+.cards{
+    grid-template-columns:1fr
+}
+
+.form-grid{
+    grid-template-columns:1fr
+}
+
+.search-grid{
+    grid-template-columns:1fr
+}
+
+.result-info{
+    grid-template-columns:1fr 1fr
+}
+
+}
+
+/* PRINT */
+
+@media print{
+
+@page{
+    size:A4 portrait;
+    margin:8mm
+}
+
+body{
+    background:white
+}
+
+.sidebar,
+.topbar,
+.no-print,
+.title,
+.actions{
+    display:none!important
+}
+
+.main{
+    margin:0
+}
+
+.content{
+    padding:0
+}
+
+.page{
+    display:none!important
+}
+
+#printPage{
+    display:block!important
+}
+
+.report{
+    display:block!important;
+    width:100%;
+    max-width:none;
+    border:0;
+    padding:0;
+    margin:0
+}
+
+.summary{
+    display:grid!important;
+    grid-template-columns:repeat(6,1fr)!important
+}
+
+}
+
+/* PROGRESS */
+
+.loading{
+    color:#075e35;
+    font-weight:bold
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="loginScreen" class="login">
+
+<div class="login-box">
+
+<div class="login-logo" id="loginLogo">GS</div>
+
+<h1>Government Day Junior Secondary School Sara</h1>
+
+<p>Admin / Teacher Login</p>
+
+<div id="loginError" class="error"></div>
+
+<input
+type="email"
+id="email"
+placeholder="Admin Email"
+>
+
+<input
+type="password"
+id="password"
+placeholder="Password"
+>
+
+<button class="login-btn" onclick="login()">
+🔐 Login
+</button>
+
+</div>
+</div>
+
+
+<!-- APPLICATION -->
+
+<div id="app" class="app">
+
+<aside class="sidebar" id="sidebar">
+
+<div class="logo">
+
+<div class="logo-image" id="sideLogo">
+GS
+</div>
+
+<h2>G.D.J.S.S SARA</h2>
+
+<p>STUDENT REPORT SYSTEM</p>
+
+</div>
+
+<nav class="nav">
+
+<button class="active"
+onclick="showPage('dashboard',this)">
+🏠 Dashboard
+</button>
+
+<button onclick="showPage('newReport',this)">
+📝 New Report
+</button>
+
+<button onclick="showPage('search',this)">
+🔎 Search Reports
+</button>
+
+<button onclick="showPage('ranking',this)">
+🏆 Class Ranking
+</button>
+
+<button onclick="showPage('printPage',this)">
+🖨️ Print Report
+</button>
+
+<button onclick="showPage('settings',this)">
+⚙️ Settings
+</button>
+
+</nav>
+
+</aside>
+
+
+<main class="main">
+
+<div class="topbar">
+
+<button class="menu" onclick="toggleSidebar()">☰</button>
+
+<strong>Student Report Management</strong>
+
+<div class="user">
+
+<span id="userEmail"></span>
+
+<button class="logout" onclick="logout()">
+Logout
+</button>
+
+</div>
+
+</div>
+
+
+<div class="content">
+
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="page active">
+
+<div class="title">
+
+<h1>Dashboard</h1>
+
+<p>
+Government Day Junior Secondary School Sara
+</p>
+
+</div>
+
+<div class="cards">
+
+<div class="card stat">
+
+<h3>Total Reports</h3>
+
+<strong id="totalReports">0</strong>
+
+</div>
+
+<div class="card stat">
+
+<h3>Students Ranked</h3>
+
+<strong id="rankedStudents">0</strong>
+
+</div>
+
+<div class="card stat">
+
+<h3>System</h3>
+
+<strong>ACTIVE</strong>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2 class="card-title">
+Automatic Position System
+</h2>
+
+<p>
+Student positions are automatically calculated according to
+<strong>total score</strong>.
+</p>
+
+<br>
+
+<p>
+Ranking is calculated separately for every
+<strong>Class + Term + Session</strong>.
+</p>
+
+<br>
+
+<p>
+Highest total score = <strong>1st</strong>.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- NEW REPORT -->
+
+<section id="newReport" class="page">
+
+<div class="title">
+
+<h1>New Student Report</h1>
+
+<p>Enter student's academic performance</p>
+
+</div>
+
+<div class="card">
+
+<h2 class="card-title">
+Student Information
+</h2>
+
+<div class="form-grid">
+
+<div class="form-group">
+
+<label>Student Name</label>
+
+<input id="studentName"
+placeholder="Student full name">
+
+</div>
+
+<div class="form-group">
+
+<label>Class</label>
+
+<select id="studentClass">
+
+<option>JSS 1</option>
+<option>JSS 2</option>
+<option>JSS 3</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>Term</label>
+
+<select id="term">
+
+<option>First Term</option>
+<option>Second Term</option>
+<option>Third Term</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>Academic Session</label>
+
+<input id="session"
+value="2025/2026">
+
+</div>
+
+<div class="form-group">
+
+<label>Teacher Name</label>
+
+<input id="teacherName">
+
+</div>
+
+</div>
+
+
+<h2 class="card-title" style="margin-top:30px">
+Subjects
+</h2>
+
+<div class="table-wrap">
+
+<table class="subject-table">
+
+<thead>
+
+<tr>
+
+<th>S/N</th>
+<th>Subject</th>
+<th>CA</th>
+<th>Exam</th>
+<th>Total</th>
+<th>Grade</th>
+<th>Remark</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="subjectBody"></tbody>
+
+</table>
+
+</div>
+
+<div class="actions">
+
+<button class="btn success"
+onclick="addSubject()">
++ Add Subject
+</button>
+
+</div>
+
+
+<h2 class="card-title" style="margin-top:30px">
+Principal Information
+</h2>
+
+<div class="form-grid">
+
+<div class="form-group">
+
+<label>Principal Comment</label>
+
+<textarea id="principalComment"></textarea>
+
+</div>
+
+<div class="form-group">
+
+<label>Principal Name</label>
+
+<input id="principalName">
+
+</div>
+
+<div class="form-group">
+
+<label>Principal Signature</label>
+
+<input id="principalSign">
+
+</div>
+
+</div>
+
+
+<div class="actions">
+
+<button class="btn primary"
+onclick="saveReport()">
+🔥 Save Report
+</button>
+
+<button class="btn warning"
+onclick="previewReport()">
+Preview
+</button>
+
+<button class="btn secondary"
+onclick="clearForm()">
+Clear
+</button>
+
+</div>
+
+<div id="saveMessage" class="message"></div>
+
+</div>
+
+</section>
+
+
+<!-- SEARCH -->
+
+<section id="search" class="page">
+
+<div class="title">
+
+<h1>Search Reports</h1>
+
+<p>Search saved student reports</p>
+
+</div>
+
+<div class="card">
+
+<div class="search-grid">
+
+<input
+id="searchName"
+placeholder="Student name">
+
+<select id="searchClass">
+
+<option value="">All Classes</option>
+<option>JSS 1</option>
+<option>JSS 2</option>
+<option>JSS 3</option>
+
+</select>
+
+<select id="searchTerm">
+
+<option value="">All Terms</option>
+<option>First Term</option>
+<option>Second Term</option>
+<option>Third Term</option>
+
+</select>
+
+<input
+id="searchSession"
+placeholder="Session">
+
+<button class="btn primary"
+onclick="searchReports()">
+Search
+</button>
+
+</div>
+
+<div id="searchResults"></div>
+
+</div>
+
+</section>
+
+
+<!-- RANKING -->
+
+<section id="ranking" class="page">
+
+<div class="title">
+
+<h1>Class Ranking</h1>
+
+<p>
+Automatic ranking by total score
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="form-grid">
+
+<div class="form-group">
+
+<label>Class</label>
+
+<select id="rankClass">
+
+<option>JSS 1</option>
+<option>JSS 2</option>
+<option>JSS 3</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>Term</label>
+
+<select id="rankTerm">
+
+<option>First Term</option>
+<option>Second Term</option>
+<option>Third Term</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>Session</label>
+
+<input
+id="rankSession"
+value="2025/2026">
+
+</div>
+
+</div>
+
+<div class="actions">
+
+<button class="btn primary"
+onclick="loadRanking()">
+🏆 Calculate Ranking
+</button>
+
+</div>
+
+<div id="rankingResult"></div>
+
+</div>
+
+</section>
+
+
+<!-- PRINT -->
+
+<section id="printPage" class="page">
+
+<div class="title no-print">
+
+<h1>Report Preview</h1>
+
+</div>
+
+<div id="reportArea" class="report">
+
+<div class="school-header">
+
+<div class="report-logo" id="reportLogo"></div>
+
+<h1>
+GOVERNMENT DAY JUNIOR SECONDARY SCHOOL SARA
+</h1>
+
+<h3>
+STUDENT ACADEMIC REPORT SHEET
+</h3>
+
+<p>Academic Performance Report</p>
+
+</div>
+
+
+<div class="report-info">
+
+<div>
+<strong>Student:</strong>
+<span id="rStudent"></span>
+</div>
+
+<div>
+<strong>Class:</strong>
+<span id="rClass"></span>
+</div>
+
+<div>
+<strong>Term:</strong>
+<span id="rTerm"></span>
+</div>
+
+<div>
+<strong>Session:</strong>
+<span id="rSession"></span>
+</div>
+
+<div>
+<strong>Position:</strong>
+<span id="rPosition"></span>
+</div>
+
+<div>
+<strong>Teacher:</strong>
+<span id="rTeacher"></span>
+</div>
+
+</div>
+
+
+<table class="report-table">
+
+<thead>
+
+<tr>
+<th>S/N</th>
+<th>Subject</th>
+<th>CA</th>
+<th>Exam</th>
+<th>Total</th>
+<th>Grade</th>
+<th>Remark</th>
+</tr>
+
+</thead>
+
+<tbody id="reportSubjects"></tbody>
+
+</table>
+
+
+<div class="summary">
+
+<div class="summary-box">
+
+<small>TOTAL SCORE</small>
+
+<span id="grandTotal">0</span>
+
+</div>
+
+<div class="summary-box">
+
+<small>AVERAGE</small>
+
+<span id="average">0</span>
+
+</div>
+
+<div class="summary-box">
+
+<small>POSITION</small>
+
+<span id="rPosition2"></span>
+
+</div>
+
+<div class="summary-box">
+
+<small>PRINCIPAL COMMENT</small>
+
+<span id="rPrincipalComment"></span>
+
+</div>
+
+<div class="summary-box">
+
+<small>PRINCIPAL NAME</small>
+
+<span id="rPrincipal"></span>
+
+</div>
+
+<div class="summary-box">
+
+<small>PRINCIPAL SIGN</small>
+
+<span id="rSign"></span>
+
+</div>
+
+</div>
+
+
+<div class="footer">
+
+Government Day Junior Secondary School Sara
+<br>
+Official Student Academic Report
+
+</div>
+
+</div>
+
+
+<div class="actions no-print">
+
+<button class="btn primary"
+onclick="printReport()">
+🖨️ PRINT REPORT
+</button>
+
+</div>
+
+</section>
+
+
+<!-- SETTINGS -->
+
+<section id="settings" class="page">
+
+<div class="title">
+
+<h1>Settings</h1>
+
+<p>School settings</p>
+
+</div>
+
+<div class="card">
+
+<h2 class="card-title">
+School Logo
+</h2>
+
+<div class="logo-setting">
+
+<div class="logo-preview"
+id="logoPreview">
+No Logo
+</div>
+
+<div>
+
+<input
+type="file"
+id="logoFile"
+accept="image/png,image/jpeg,image/webp">
+
+<br><br>
+
+<button class="btn primary"
+onclick="uploadLogo()">
+Upload / Change Logo
+</button>
+
+<button class="btn danger"
+onclick="removeLogo()">
+Remove Logo
+</button>
+
+<div id="logoMessage"
+class="message"></div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2 class="card-title">
+System Information
+</h2>
+
+<p>
+<strong>School:</strong>
+Government Day Junior Secondary School Sara
+</p>
+
+<br>
+
+<p>
+<strong>Automatic Ranking:</strong>
+Enabled
+</p>
+
+<br>
+
+<p>
+<strong>Ranking Group:</strong>
+Class + Term + Session
+</p>
+
+<br>
+
+<p>
+<strong>Grade:</strong>
+A, B, C, D, E, F
+</p>
+
+<br>
+
+<p>
+<strong>Remark:</strong>
+Excellent, Very Good, Good, Pass, Fail
+</p>
+
+</div>
+
+</section>
+
+</div>
+
+</main>
+
+</div>
+
+
+<script type="module">
+
+import {
+initializeApp
+}
+from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getDatabase,
+ref,
+push,
+set,
+get
+}
+from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+import {
+getAuth,
+signInWithEmailAndPassword,
+onAuthStateChanged,
+signOut
+}
+from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+getStorage,
+ref as storageRef,
+uploadBytes,
+getDownloadURL,
+deleteObject
+}
+from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+
+/* FIREBASE */
+
+const firebaseConfig={
+
+apiKey:
+"AIzaSyDx8USAvoZ3jgY0Xc0BulH4NqMQUb-7fNY",
+
+authDomain:
+"rice-invoicer.firebaseapp.com",
+
+databaseURL:
+"https://rice-invoicer-default-rtdb.firebaseio.com",
+
+projectId:
+"rice-invoicer",
+
+storageBucket:
+"rice-invoicer.firebasestorage.app",
+
+messagingSenderId:
+"208533564425",
+
+appId:
+"1:208533564425:web:0135ddd087a1b3c5f65cd8"
+
+};
+
+
+const app=initializeApp(firebaseConfig);
+
+const db=getDatabase(app);
+
+const auth=getAuth(app);
+
+const storage=getStorage(app);
+
+let subjectCount=0;
+
+
+/* AUTH */
+
+onAuthStateChanged(auth,user=>{
+
+if(user){
+
+loginScreen.style.display="none";
+
+document.getElementById("app").style.display="block";
+
+document.getElementById("userEmail").textContent=user.email;
+
+loadCount();
+
+loadLogo();
+
+}else{
+
+loginScreen.style.display="flex";
+
+document.getElementById("app").style.display="none";
+
+}
+
+});
+
+
+window.login=async function(){
+
+const email=document.getElementById("email").value.trim();
+
+const password=document.getElementById("password").value;
+
+const error=document.getElementById("loginError");
+
+try{
+
+await signInWithEmailAndPassword(
+auth,email,password
+);
+
+}catch(e){
+
+error.textContent="Invalid email or password.";
+
+error.style.display="block";
+
+}
+
+};
+
+
+window.logout=function(){
+
+signOut(auth);
+
+};
+
+
+/* NAVIGATION */
+
+window.showPage=function(id,button){
+
+document.querySelectorAll(".page")
+.forEach(p=>p.classList.remove("active"));
+
+document.getElementById(id)
+.classList.add("active");
+
+document.querySelectorAll(".nav button")
+.forEach(b=>b.classList.remove("active"));
+
+if(button)
+button.classList.add("active");
+
+};
+
+
+window.toggleSidebar=function(){
+
+document.getElementById("sidebar")
+.classList.toggle("open");
+
+};
+
+
+/* SUBJECT */
+
+window.addSubject=function(
+name="",
+ca="",
+exam="",
+grade="A",
+remark="Excellent"
+){
+
+subjectCount++;
+
+const tr=document.createElement("tr");
+
+tr.innerHTML=`
+
+<td>${subjectCount}</td>
+
+<td>
+<input class="subject"
+value="${escapeHTML(name)}"
+placeholder="Subject">
+</td>
+
+<td>
+<input class="ca"
+type="number"
+min="0"
+max="40"
+value="${ca}"
+oninput="calculateRow(this)">
+</td>
+
+<td>
+<input class="exam"
+type="number"
+min="0"
+max="60"
+value="${exam}"
+oninput="calculateRow(this)">
+</td>
+
+<td class="total">0</td>
+
+<td>
+
+<select class="grade">
+
+<option ${grade==="A"?"selected":""}>A</option>
+<option ${grade==="B"?"selected":""}>B</option>
+<option ${grade==="C"?"selected":""}>C</option>
+<option ${grade==="D"?"selected":""}>D</option>
+<option ${grade==="E"?"selected":""}>E</option>
+<option ${grade==="F"?"selected":""}>F</option>
+
+</select>
+
+</td>
+
+<td>
+
+<select class="remark">
+
+<option ${remark==="Excellent"?"selected":""}>Excellent</option>
+<option ${remark==="Very Good"?"selected":""}>Very Good</option>
+<option ${remark==="Good"?"selected":""}>Good</option>
+<option ${remark==="Pass"?"selected":""}>Pass</option>
+<option ${remark==="Fail"?"selected":""}>Fail</option>
+
+</select>
+
+</td>
+
+<td>
+
+<button
+class="btn danger"
+onclick="removeSubject(this)">
+Remove
+</button>
+
+</td>
+
+`;
+
+document.getElementById("subjectBody")
+.appendChild(tr);
+
+calculateRow(
+tr.querySelector(".ca")
+);
+
+};
+
+
+window.calculateRow=function(input){
+
+const row=input.closest("tr");
+
+const ca=
+Number(row.querySelector(".ca").value)||0;
+
+const exam=
+Number(row.querySelector(".exam").value)||0;
+
+row.querySelector(".total")
+.textContent=ca+exam;
+
+};
+
+
+window.removeSubject=function(button){
+
+button.closest("tr").remove();
+
+renumber();
+
+};
+
+
+function renumber(){
+
+document.querySelectorAll("#subjectBody tr")
+.forEach((row,i)=>{
+
+row.cells[0].textContent=i+1;
+
+});
+
+subjectCount=
+document.querySelectorAll("#subjectBody tr").length;
+
+};
+
+
+/* COLLECT */
+
+function collectData(){
+
+const subjects=[];
+
+document.querySelectorAll("#subjectBody tr")
+.forEach(row=>{
+
+const ca=
+Number(row.querySelector(".ca").value)||0;
+
+const exam=
+Number(row.querySelector(".exam").value)||0;
+
+subjects.push({
+
+name:
+row.querySelector(".subject").value.trim(),
+
+ca:ca,
+
+exam:exam,
+
+total:ca+exam,
+
+grade:
+row.querySelector(".grade").value,
+
+remark:
+row.querySelector(".remark").value
+
+});
+
+});
+
+
+const grandTotal=
+subjects.reduce(
+(a,b)=>a+b.total,0
+);
+
+const average=
+subjects.length
+? grandTotal/subjects.length
+:0;
+
+
+return{
+
+studentName:
+document.getElementById("studentName").value.trim(),
+
+studentClass:
+document.getElementById("studentClass").value,
+
+term:
+document.getElementById("term").value,
+
+session:
+document.getElementById("session").value.trim(),
+
+teacherName:
+document.getElementById("teacherName").value.trim(),
+
+principalComment:
+document.getElementById("principalComment").value.trim(),
+
+principalName:
+document.getElementById("principalName").value.trim(),
+
+principalSign:
+document.getElementById("principalSign").value.trim(),
+
+subjects:subjects,
+
+grandTotal:grandTotal,
+
+average:
+Number(average.toFixed(2)),
+
+position:"Pending",
+
+createdAt:
+new Date().toISOString()
+
+};
+
+}
+
+
+/* SAVE */
+
+window.saveReport=async function(){
+
+const data=collectData();
+
+if(!data.studentName){
+
+alert("Enter student name.");
+
+return;
+
+}
+
+if(data.subjects.length===0){
+
+alert("Add at least one subject.");
+
+return;
+
+}
+
+try{
+
+const reportRef=
+push(ref(db,"studentReports"));
+
+await set(reportRef,data);
+
+await calculateAllPositions(
+data.studentClass,
+data.term,
+data.session
+);
+
+showMessage(
+"Report saved and position calculated successfully.",
+true
+);
+
+loadCount();
+
+previewReport();
+
+}catch(e){
+
+showMessage(e.message,false);
+
+}
+
+};
+
+
+/* AUTOMATIC RANKING */
+
+async function calculateAllPositions(
+studentClass,
+term,
+session
+){
+
+const snapshot=
+await get(ref(db,"studentReports"));
+
+if(!snapshot.exists())
+return;
+
+
+const reports=[];
+
+Object.entries(snapshot.val())
+.forEach(([id,data])=>{
+
+if(
+data.studentClass===studentClass &&
+data.term===term &&
+data.session===session
+){
+
+reports.push({
+
+id:id,
+...data
+
+});
+
+}
+
+});
+
+
+/*
+SORT HIGHEST TOTAL FIRST
+*/
+
+reports.sort(
+(a,b)=>
+Number(b.grandTotal||0)-
+Number(a.grandTotal||0)
+);
+
+
+/*
+COMPETITION RANKING
+
+100 = 1st
+90  = 2nd
+90  = 2nd
+80  = 4th
+*/
+
+let previousScore=null;
+let previousPosition=0;
+
+
+for(let i=0;i<reports.length;i++){
+
+const score=
+Number(reports[i].grandTotal||0);
+
+let position;
+
+if(score===previousScore){
+
+position=previousPosition;
+
+}else{
+
+position=i+1;
+
+}
+
+previousScore=score;
+
+previousPosition=position;
+
+await set(
+ref(
+db,
+"studentReports/"+reports[i].id+"/position"
+),
+formatPosition(position)
+);
+
+}
+
+return reports;
+
+}
+
+
+function formatPosition(position){
+
+if(position===1)return "1st";
+
+if(position===2)return "2nd";
+
+if(position===3)return "3rd";
+
+return position+"th";
+
+}
+
+
+/* RANKING PAGE */
+
+window.loadRanking=async function(){
+
+const cls=
+document.getElementById("rankClass").value;
+
+const term=
+document.getElementById("rankTerm").value;
+
+const session=
+document.getElementById("rankSession").value.trim();
+
+const box=
+document.getElementById("rankingResult");
+
+box.innerHTML=
+"<p class='loading'>Calculating ranking...</p>";
+
+try{
+
+const reports=
+await calculateAllPositions(
+cls,
+term,
+session
+);
+
+reports.sort(
+(a,b)=>
+Number(b.grandTotal||0)-
+Number(a.grandTotal||0)
+);
+
+if(!reports.length){
+
+box.innerHTML="<p>No students found.</p>";
+
+return;
+
+}
+
+let html=`
+
+<div class="ranking-box">
+
+<h3>
+${escapeHTML(cls)} -
+${escapeHTML(term)} -
+${escapeHTML(session)}
+</h3>
+
+<br>
+
+<table class="subject-table">
+
+<thead>
+
+<tr>
+
+<th>Position</th>
+<th>Student</th>
+<th>Total Score</th>
+<th>Average</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+`;
+
+reports.forEach(student=>{
+
+html+=`
+
+<tr>
+
+<td class="rank-number">
+${escapeHTML(student.position)}
+</td>
+
+<td>
+${escapeHTML(student.studentName)}
+</td>
+
+<td>
+${student.grandTotal}
+</td>
+
+<td>
+${student.average}
+</td>
+
+</tr>
+
+`;
+
+});
+
+html+=`
+
+</tbody>
+</table>
+</div>
+`;
+
+box.innerHTML=html;
+
+document.getElementById("rankedStudents")
+.textContent=reports.length;
+
+}catch(e){
+
+box.innerHTML=
+"<p>"+escapeHTML(e.message)+"</p>";
+
+}
+
+};
+
+
+/* SEARCH */
+
+window.searchReports=async function(){
+
+const name=
+document.getElementById("searchName")
+.value.trim().toLowerCase();
+
+const cls=
+document.getElementById("searchClass").value;
+
+const term=
+document.getElementById("searchTerm").value;
+
+const session=
+document.getElementById("searchSession")
+.value.trim().toLowerCase();
+
+const box=
+document.getElementById("searchResults");
+
+box.innerHTML=
+"<p class='loading'>Searching...</p>";
+
+try{
+
+const snapshot=
+await get(ref(db,"studentReports"));
+
+if(!snapshot.exists()){
+
+box.innerHTML="<p>No reports found.</p>";
+
+return;
+
+}
+
+const reports=[];
+
+Object.entries(snapshot.val())
+.forEach(([id,data])=>{
+
+if(
+
+(!name ||
+String(data.studentName||"")
+.toLowerCase()
+.includes(name))
+
+&&
+
+(!cls ||
+data.studentClass===cls)
+
+&&
+
+(!term ||
+data.term===term)
+
+&&
+
+(!session ||
+String(data.session||"")
+.toLowerCase()
+.includes(session))
+
+){
+
+reports.push({
+id:id,
+...data
+});
+
+}
+
+});
+
+
+/*
+RECALCULATE RANKING FOR EACH
+SEARCH RESULT GROUP
+*/
+
+const groups={};
+
+reports.forEach(r=>{
+
+const key=
+r.studentClass+"|"+
+r.term+"|"+
+r.session;
+
+if(!groups[key])
+groups[key]=[];
+
+groups[key].push(r);
+
+});
+
+
+for(const key in groups){
+
+const group=groups[key];
+
+group.sort(
+(a,b)=>
+Number(b.grandTotal||0)-
+Number(a.grandTotal||0)
+);
+
+let lastScore=null;
+let lastPosition=0;
+
+for(let i=0;i<group.length;i++){
+
+const score=
+Number(group[i].grandTotal||0);
+
+if(score===lastScore){
+
+group[i].position=
+formatPosition(lastPosition);
+
+}else{
+
+group[i].position=
+formatPosition(i+1);
+
+lastPosition=i+1;
+
+}
+
+lastScore=score;
+
+}
+
+}
+
+
+box.innerHTML="";
+
+reports.forEach(data=>{
+
+const div=document.createElement("div");
+
+div.className="result";
+
+div.innerHTML=`
+
+<h3>
+${escapeHTML(data.studentName)}
+</h3>
+
+<div class="result-info">
+
+<div>
+<strong>Class</strong><br>
+${escapeHTML(data.studentClass)}
+</div>
+
+<div>
+<strong>Term</strong><br>
+${escapeHTML(data.term)}
+</div>
+
+<div>
+<strong>Session</strong><br>
+${escapeHTML(data.session)}
+</div>
+
+<div>
+<strong>Position</strong><br>
+${escapeHTML(data.position)}
+</div>
+
+</div>
+
+<p>
+<strong>Total:</strong>
+${data.grandTotal}
+&nbsp;&nbsp;
+
+<strong>Average:</strong>
+${data.average}
+</p>
+
+<br>
+
+<button
+class="btn info"
+onclick='viewReport(${JSON.stringify(data)})'>
+👁 View / Print
+</button>
+
+<button
+class="btn warning"
+onclick="this.closest('.result').remove()">
+Remove From Screen
+</button>
+
+`;
+
+box.appendChild(div);
+
+});
+
+
+document.getElementById("rankedStudents")
+.textContent=reports.length;
+
+if(!reports.length){
+
+box.innerHTML="<p>No matching report found.</p>";
+
+}
+
+}catch(e){
+
+box.innerHTML=
+"<p>"+escapeHTML(e.message)+"</p>";
+
+}
+
+};
+
+
+/* VIEW */
+
+window.viewReport=function(data){
+
+loadIntoForm(data);
+
+generateReport(data);
+
+showPage("printPage");
+
+};
+
+
+function loadIntoForm(data){
+
+document.getElementById("studentName").value=
+data.studentName||"";
+
+document.getElementById("studentClass").value=
+data.studentClass||"JSS 1";
+
+document.getElementById("term").value=
+data.term||"First Term";
+
+document.getElementById("session").value=
+data.session||"";
+
+document.getElementById("teacherName").value=
+data.teacherName||"";
+
+document.getElementById("principalComment").value=
+data.principalComment||"";
+
+document.getElementById("principalName").value=
+data.principalName||"";
+
+document.getElementById("principalSign").value=
+data.principalSign||"";
+
+document.getElementById("subjectBody").innerHTML="";
+
+subjectCount=0;
+
+(data.subjects||[]).forEach(s=>{
+
+addSubject(
+s.name,
+s.ca,
+s.exam,
+s.grade,
+s.remark
+);
+
+});
+
+};
+
+
+/* PREVIEW */
+
+window.previewReport=function(){
+
+const data=collectData();
+
+if(!data.studentName){
+
+alert("Enter student name.");
+
+return;
+
+}
+
+generateReport(data);
+
+showPage("printPage");
+
+};
+
+
+/* GENERATE REPORT */
+
+function generateReport(data){
+
+document.getElementById("rStudent")
+.textContent=data.studentName;
+
+document.getElementById("rClass")
+.textContent=data.studentClass;
+
+document.getElementById("rTerm")
+.textContent=data.term;
+
+document.getElementById("rSession")
+.textContent=data.session;
+
+document.getElementById("rPosition")
+.textContent=data.position||"Pending";
+
+document.getElementById("rPosition2")
+.textContent=data.position||"Pending";
+
+document.getElementById("rTeacher")
+.textContent=data.teacherName;
+
+document.getElementById("rPrincipalComment")
+.textContent=data.principalComment;
+
+document.getElementById("rPrincipal")
+.textContent=data.principalName;
+
+document.getElementById("rSign")
+.textContent=data.principalSign;
+
+document.getElementById("grandTotal")
+.textContent=data.grandTotal;
+
+document.getElementById("average")
+.textContent=
+Number(data.average).toFixed(2);
+
+
+const body=
+document.getElementById("reportSubjects");
+
+body.innerHTML="";
+
+data.subjects.forEach((s,i)=>{
+
+const tr=document.createElement("tr");
+
+tr.innerHTML=`
+
+<td>${i+1}</td>
+
+<td>${escapeHTML(s.name)}</td>
+
+<td>${s.ca}</td>
+
+<td>${s.exam}</td>
+
+<td>${s.total}</td>
+
+<td><strong>${escapeHTML(s.grade)}</strong></td>
+
+<td>${escapeHTML(s.remark)}</td>
+
+`;
+
+body.appendChild(tr);
+
+});
+
+loadLogoIntoReport();
+
+}
+
+
+/* PRINT */
+
+window.printReport=function(){
+
+window.print();
+
+};
+
+
+/* CLEAR */
+
+window.clearForm=function(){
+
+document.getElementById("studentName").value="";
+
+document.getElementById("teacherName").value="";
+
+document.getElementById("principalComment").value="";
+
+document.getElementById("principalName").value="";
+
+document.getElementById("principalSign").value="";
+
+document.getElementById("subjectBody").innerHTML="";
+
+subjectCount=0;
+
+for(let i=0;i<5;i++)
+addSubject();
+
+};
+
+
+/* COUNT */
+
+async function loadCount(){
+
+try{
+
+const snapshot=
+await get(ref(db,"studentReports"));
+
+let count=0;
+
+if(snapshot.exists())
+count=Object.keys(snapshot.val()).length;
+
+document.getElementById("totalReports")
+.textContent=count;
+
+}catch(e){
+
+console.log(e);
+
+}
+
+}
+
+
+/* LOGO */
+
+window.uploadLogo=async function(){
+
+const file=
+document.getElementById("logoFile").files[0];
+
+if(!file){
+
+alert("Select a logo first.");
+
+return;
+
+}
+
+try{
+
+showLogoMessage(
+"Uploading logo...",
+true
+);
+
+const fileRef=
+storageRef(storage,"schoolLogo/logo");
+
+await uploadBytes(fileRef,file);
+
+const url=
+await getDownloadURL(fileRef);
+
+await set(
+ref(db,"settings/logo"),
+{
+url:url,
+updatedAt:new Date().toISOString()
+}
+);
+
+showLogoMessage(
+"Logo uploaded successfully.",
+true
+);
+
+loadLogo();
+
+}catch(e){
+
+showLogoMessage(
+e.message,
+false
+);
+
+}
+
+};
+
+
+/*
+REMOVE LOGO
+
+This only removes the logo.
+It does NOT delete student reports.
+*/
+
+window.removeLogo=async function(){
+
+if(!confirm(
+"Remove school logo?"
+))
+return;
+
+try{
+
+const fileRef=
+storageRef(storage,"schoolLogo/logo");
+
+try{
+
+await deleteObject(fileRef);
+
+}catch(e){}
+
+await set(
+ref(db,"settings/logo"),
+{
+url:"",
+updatedAt:new Date().toISOString()
+}
+);
+
+document.getElementById("logoPreview")
+.innerHTML="No Logo";
+
+document.getElementById("loginLogo")
+.innerHTML="GS";
+
+document.getElementById("sideLogo")
+.innerHTML="GS";
+
+document.getElementById("reportLogo")
+.innerHTML="";
+
+showLogoMessage(
+"Logo removed.",
+true
+);
+
+}catch(e){
+
+showLogoMessage(
+e.message,
+false
+);
+
+}
+
+};
+
+
+async function loadLogo(){
+
+try{
+
+const snapshot=
+await get(ref(db,"settings/logo"));
+
+if(
+snapshot.exists() &&
+snapshot.val().url
+){
+
+const url=snapshot.val().url;
+
+document.getElementById("loginLogo")
+.innerHTML=
+`<img src="${url}">`;
+
+document.getElementById("sideLogo")
+.innerHTML=
+`<img src="${url}">`;
+
+document.getElementById("logoPreview")
+.innerHTML=
+`<img src="${url}">`;
+
+document.getElementById("reportLogo")
+.innerHTML=
+`<img src="${url}">`;
+
+}
+
+}catch(e){
+
+console.log(e);
+
+}
+
+}
+
+
+async function loadLogoIntoReport(){
+
+try{
+
+const snapshot=
+await get(ref(db,"settings/logo"));
+
+if(
+snapshot.exists() &&
+snapshot.val().url
+){
+
+document.getElementById("reportLogo")
+.innerHTML=
+`<img src="${snapshot.val().url}">`;
+
+}else{
+
+document.getElementById("reportLogo")
+.innerHTML="";
+
+}
+
+}catch(e){
+
+console.log(e);
+
+}
+
+}
+
+
+/* MESSAGES */
+
+function showMessage(text,success){
+
+const box=
+document.getElementById("saveMessage");
+
+box.textContent=text;
+
+box.className=
+success
+?"message success"
+:"message error";
+
+setTimeout(()=>{
+box.className="message";
+},5000);
+
+}
+
+
+function showLogoMessage(text,success){
+
+const box=
+document.getElementById("logoMessage");
+
+box.textContent=text;
+
+box.className=
+success
+?"message success"
+:"message error";
+
+setTimeout(()=>{
+box.className="message";
+},5000);
+
+}
+
+
+/* ESCAPE */
+
+function escapeHTML(value){
+
+return String(value??"")
+.replaceAll("&","&amp;")
+.replaceAll("<","&lt;")
+.replaceAll(">","&gt;")
+.replaceAll('"',"&quot;")
+.replaceAll("'","&#039;");
+
+}
+
+
+/* INITIAL SUBJECTS */
+
+for(let i=0;i<5;i++){
+addSubject();
+}
+
+</script>
+
+</body>
+</html>
